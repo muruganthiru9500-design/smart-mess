@@ -2,33 +2,36 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SmartMess Admin Login</title>
+<title>SmartMess Student Login</title>
 <style>
-body{font-family:Arial;background:#f2f2f2;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}
+body{font-family:Arial;background:#fff8e1;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}
 .box{background:white;padding:30px;border-radius:15px;width:300px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,0.1)}
-input{width:90%;padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:8px;font-size:16px;text-align:center}
-button{width:100%;padding:12px;background:#2e7d32;color:white;border:none;border-radius:8px;font-size:16px;cursor:pointer}
+input{width:90%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px;font-size:15px}
+button{width:100%;padding:12px;background:#ff8f00;color:white;border:none;border-radius:8px;font-size:16px;cursor:pointer}
 #msg{color:red;font-size:14px}
 </style>
 </head>
 <body>
 <div class="box">
 <h2>🍽️ SmartMess</h2>
-<p>Admin Login</p>
-<input type="password" id="pass" placeholder="Enter Password">
-<button onclick="login()">Login</button>
+<p>Student Login</p>
+<input id="name" placeholder="Your Name">
+<input id="roll" placeholder="Roll No / Reg No">
+<button onclick="login()">Enter Mess Voting</button>
 <p id="msg"></p>
 </div>
 
 <script>
 function login(){
-  let p = document.getElementById('pass').value;
-  if(p === "122021"){
-    localStorage.setItem("smartmess_admin","yes");
-    window.location.href = "admin.html";
-  } else {
-    document.getElementById('msg').innerText = "Wrong Password!";
+  let name = document.getElementById('name').value.trim();
+  let roll = document.getElementById('roll').value.trim();
+  if(name === "" || roll === ""){
+    document.getElementById('msg').innerText = "Please enter Name & Roll No";
+    return;
   }
+  localStorage.setItem("smartmess_student_name", name);
+  localStorage.setItem("smartmess_student_roll", roll);
+  window.location.href = "index.html";
 }
 </script>
 </body>
